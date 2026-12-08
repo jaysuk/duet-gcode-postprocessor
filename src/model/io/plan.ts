@@ -139,8 +139,9 @@ export interface SafetyInput {
 
 /** Object-model `state.status` values meaning the machine is doing something time-sensitive with the
  *  SD card or the motion system — shared with `io/simulate.ts`, which must not start a simulation
- *  (or believe an old one already finished) while one of these is true. */
-export const BUSY_STATES = ["processing", "simulating", "resuming", "pausing"];
+ *  (or believe an old one already finished) while one of these is true. `held` is the feed hold added in
+ *  RRF/DWC 3.7.1: a move is frozen part way. 3.7.0 never reports it, so it needs no version check. */
+export const BUSY_STATES = ["processing", "simulating", "resuming", "pausing", "held"];
 
 /**
  * Everything that could go wrong with writing this file, in one list. `block` issues stop the run;

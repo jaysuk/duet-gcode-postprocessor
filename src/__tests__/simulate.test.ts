@@ -121,4 +121,18 @@ describe("simulateFile", () => {
 		});
 		expect(seconds).toBe(10);
 	});
+
+	it("does not take a 3.7.1 feed hold as the end of the simulation", async () => {
+		const seconds = await simulateFile({
+			gateway: new FakeGateway(), sourcePath: "0:/gcodes/test.gcode", sleep: NO_WAIT,
+			pollStatus: pollSequence(
+				{ status: "idle", lastDurationSeconds: 5 },
+				{ status: "simulating", lastDurationSeconds: 5 },
+				{ status: "held", lastDurationSeconds: 5 },
+				{ status: "simulating", lastDurationSeconds: 5 },
+				{ status: "idle", lastDurationSeconds: 10 },
+			),
+		});
+		expect(seconds).toBe(10);
+	});
 });

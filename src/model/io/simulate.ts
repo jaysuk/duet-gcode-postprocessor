@@ -112,7 +112,9 @@ export async function simulateFile(options: SimulateOptions): Promise<number> {
 
 		const info = pollStatus();
 		if (info.status === "simulating") sawSimulating = true;
-		if (sawSimulating && info.status !== "simulating") {
+		// A feed hold (3.7.1) freezes the simulation, it does not finish it: keep waiting, or the
+		// previous job's duration would be reported as this file's
+		if (sawSimulating && info.status !== "simulating" && info.status !== "held") {
 			if (info.lastDurationSeconds === null) {
 				throw new Error("Simulation finished but the machine reported no duration.");
 			}

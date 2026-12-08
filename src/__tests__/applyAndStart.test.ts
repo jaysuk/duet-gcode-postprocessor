@@ -42,6 +42,12 @@ describe("applyAndStart", () => {
 		expect(gateway.log).toEqual([]); // not even downloaded
 	});
 
+	it("refuses to start during a 3.7.1 feed hold", async () => {
+		const gateway = new FakeGateway({ [SOURCE]: SAMPLE + "\n" });
+		await expect(run(gateway, { machineStatus: () => "held" })).rejects.toThrow(ApplyAndStartRefusedError);
+		expect(gateway.log).toEqual([]);
+	});
+
 	it("refuses to start when the machine is already busy, without applying anything", async () => {
 		const gateway = new FakeGateway({ [SOURCE]: SAMPLE + "\n" });
 		await expect(run(gateway, { machineStatus: () => "processing" })).rejects.toThrow(ApplyAndStartRefusedError);

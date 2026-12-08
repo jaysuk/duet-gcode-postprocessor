@@ -4,6 +4,16 @@ Release notes for each version. The GitHub Release body for a version is taken f
 here, so write the section before tagging (`npm run release` drafts it for you). Versions before
 1.3.0 are documented on the [Releases page](https://github.com/jaysuk/duet-gcode-postprocessor/releases).
 
+## [1.4.0] - 2026-12-08
+
+Support for DuetWebControl and RepRapFirmware 3.7.1. 3.7.0 keeps working.
+
+- **Feed hold** (3.7.1): a held machine now counts as busy. "Apply and start" and Simulate are
+  refused, overwriting a file warns, and a hold during a simulation is no longer taken as its end.
+- **Editor completion** follows the connected board's firmware version, so commands such as `M25.1`
+  are not offered on 3.7.0. It also completes variables, globals and object-model paths.
+- Dependencies updated; the G-code dictionary now covers RepRapFirmware 3.7.1.
+
 ## [1.3.0] - 2026-09-29
 
 The headline: the plugin now has a **real G-code editor** (an *Edit* tab) with an **offline file

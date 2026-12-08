@@ -244,7 +244,7 @@
 								density="compact" hide-details class="mt-2" />
 					<p v-if="startAfterApply" class="text-caption text-medium-emphasis mt-1">
 						Sends <code>M32</code> for the written file once it is on the SD card. Refused if the
-						machine is already printing, simulating, resuming or pausing.
+						machine is already printing, simulating, resuming, pausing or in a feed hold.
 					</p>
 				</v-card-text>
 				<v-card-actions>

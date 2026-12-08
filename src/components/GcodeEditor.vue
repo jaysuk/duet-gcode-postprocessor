@@ -354,7 +354,11 @@ function editorExtensions(theme: ThemeController) {
 		lineStateGutter(() => lineIndex.value),
 		gcodeLanguage,
 		theme.extension,
-		gcodeCompletion(),
+		// The firmware version keeps newer commands (M25.1 needs 3.7.1) off an older board's list
+		gcodeCompletion({
+			getFirmwareVersion: () => mainboardFirmwareVersion(machineStore.model) ?? undefined,
+			getObjectModel: () => machineStore.model,
+		}),
 		gcodeLintUi(),
 		lintGutter(),
 		// Re-checks the lines being typed on (and, after a pause, the whole file when it is small enough),
